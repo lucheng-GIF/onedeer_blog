@@ -1,0 +1,39 @@
+---
+import Header from '../components/Header.astro';
+import { withBase } from '../utils/url';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '', description = 'OneDeer 的个人博客，记录学习与生活。' } = Astro.props;
+const siteName = 'OneDeer 的博客';
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        © {new Date().getFullYear()} OneDeer · Built with <a href="https://astro.build">Astro</a>
+      </div>
+    </footer>
+  </body>
+</html>
